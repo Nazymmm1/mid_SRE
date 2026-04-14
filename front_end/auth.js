@@ -1,5 +1,5 @@
 // API Configuration
-const API_URL = 'http://localhost:5000';
+const API_URL = '';
 
 // DOM Elements
 const loginForm = document.getElementById('loginForm');
@@ -45,7 +45,7 @@ async function handleLogin(e) {
     const password = document.getElementById('loginPassword').value;
 
     try {
-        const response = await fetch(`${API_URL}/auth/login`, {
+        const response = await fetch(`/auth/login`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -95,7 +95,7 @@ async function handleRegister(e) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/auth/register`, {
+        const response = await fetch(`/auth/register`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

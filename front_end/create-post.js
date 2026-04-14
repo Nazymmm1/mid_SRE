@@ -1,5 +1,5 @@
 // API Configuration
-const API_URL = 'http://localhost:5000';
+const API_URL = '';
 
 // State
 let currentUser = null;
@@ -195,7 +195,7 @@ async function handleCreatePost(e) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/posts`, {
+        const response = await fetch(`/posts`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${currentUser.token}`

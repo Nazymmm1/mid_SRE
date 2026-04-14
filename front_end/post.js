@@ -80,7 +80,7 @@ async function loadPost() {
     const contentDiv = document.getElementById('postContent');
     
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}`);
+        const response = await fetch(`/posts/${postId}`);
         
         if (!response.ok) {
             throw new Error('Post not found');
@@ -119,7 +119,7 @@ function renderPost() {
         const imageContainer = document.getElementById('postImageContainer');
         const imageElement = document.getElementById('postImage');
         
-        imageElement.src = `${API_URL}${currentPost.image}`;
+        imageElement.src = `${currentPost.image}`;
         imageElement.alt = currentPost.title;
         imageElement.onerror = function() {
             console.error('Failed to load image');
@@ -270,7 +270,7 @@ async function likePost() {
     }
 
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}/like`, {
+        const response = await fetch(`/posts/${postId}/like`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${currentUser.token}`
@@ -297,7 +297,7 @@ async function reactToPost(type) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}/react`, {
+        const response = await fetch(`/posts/${postId}/react`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -330,7 +330,7 @@ async function addComment() {
     }
 
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}/comments`, {
+        const response = await fetch(`/posts/${postId}/comments`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -361,7 +361,7 @@ async function likeComment(commentId) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}/comments/${commentId}/like`, {
+        const response = await fetch(`/posts/${postId}/comments/${commentId}/like`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${currentUser.token}`
@@ -408,7 +408,7 @@ async function confirmDeleteComment() {
     if (!currentDeletingCommentId) return;
 
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}/comments/${currentDeletingCommentId}`, {
+        const response = await fetch(`/posts/${postId}/comments/${currentDeletingCommentId}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${currentUser.token}`
@@ -440,7 +440,7 @@ function editPost() {
     const currentPostImage = document.getElementById('currentPostImage');
     
     if (currentPost.image) {
-        currentPostImage.src = `${API_URL}${currentPost.image}`;
+        currentPostImage.src = `${currentPost.image}`;
         currentImageSection.style.display = 'block';
     } else {
         currentImageSection.style.display = 'none';
@@ -475,7 +475,7 @@ document.getElementById('editPostForm')?.addEventListener('submit', async (e) =>
     }
 
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}`, {
+        const response = await fetch(`/posts/${postId}`, {
             method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${currentUser.token}`
@@ -506,7 +506,7 @@ function deletePost() {
 // Confirm Delete Post
 async function confirmDelete() {
     try {
-        const response = await fetch(`${API_URL}/posts/${postId}`, {
+        const response = await fetch(`/posts/${postId}`, {
             method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${currentUser.token}`
